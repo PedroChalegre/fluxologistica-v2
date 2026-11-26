@@ -112,14 +112,14 @@ Verificado novamente em 320 → 1920px: sem rolagem horizontal, 0 imagem quebrad
 ## Prévia autocontida — nitidez da hero
 
 - O `build-previa.py` embutia qualquer imagem limitada a 1200px. Como a prévia é aberta em telas grandes, a hero aparecia serrilhada ali mesmo com o arquivo original em 2752px.
-- A hero agora é embutida em **1920px** na prévia (as demais imagens continuam em até 1200px, para a prévia não inchar). Naquela rodada o arquivo ficou em 1,88 MB; a versão atual tem 9,18 MB porque também incorpora o vídeo 720p uma única vez.
+- A hero agora é embutida em **1920px** na prévia (as demais imagens continuam em até 1200px, para a prévia não inchar). Naquela rodada o arquivo ficou em 1,88 MB; a versão atual tem 9,17 MB porque também incorpora o vídeo 720p uma única vez.
 - O site em si (`index.html`) não mudou: continua servindo até 2752px via `srcset`.
 
 ## Continuidade da versão Antigravity — acabamento e validação
 
 - **Serviços**: a grade voltou a ser 3×2 no desktop; o sexto cartão não ocupa mais a linha inteira.
 - **Contato**: o breakpoint de uma coluna foi alinhado a 1040px, com os três canais em linha e a foto em faixa nesse intervalo.
-- **Formulário**: o indicador considera apenas campos válidos; a prévia usa exatamente o mesmo gerador da mensagem enviada ao WhatsApp.
+- **Formulário**: o indicador considera apenas campos válidos; a mensagem do WhatsApp é gerada somente ao enviar.
 - **Filtros**: o índice de serviços acompanha o filtro; o cartão de abas de corredor foi removido do hero.
 - **Lightbox e vídeo**: a lightbox prende o foco e torna o fundo inerte; o botão de pausa/reprodução do vídeo foi removido.
 - **Movimento reduzido**: além das animações, as transformações de hover/press são neutralizadas.
@@ -132,5 +132,10 @@ Verificado novamente em 320 → 1920px: sem rolagem horizontal, 0 imagem quebrad
 - Os três links de e-mail abrem uma mensagem com assunto de orçamento e corpo pré-preenchido.
 - O cartão “Eixos de operação” e o botão “Pausar vídeo” foram removidos do HTML, CSS e JavaScript.
 - A seção “A operação vista de perto” não depende mais de uma área clipada para disparar a animação; as imagens da Frota são reveladas pelo contêiner e por um fallback de rolagem.
+
+## Ajustes solicitados — formulário e Open Graph
+
+- A prévia da mensagem foi removida do formulário; o texto enviado ao WhatsApp é montado somente após o envio.
+- A imagem de Open Graph foi substituída por uma captura da hero V2 atual, com o destaque verde-lima.
 
 Nenhuma pendência factual da empresa foi resolvida por suposição.

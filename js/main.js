@@ -361,7 +361,6 @@
       var input = form.querySelector('[name="' + name + '"]');
       return Boolean(input && rules[name] && !rules[name](input.value));
     };
-    form.buildMessage = buildMessage;
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();

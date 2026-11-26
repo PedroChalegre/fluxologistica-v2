@@ -50,7 +50,6 @@ html.no-js .servicos__controls,
 html.no-js .serv-prefill,
 html.no-js .cinfo__copy,
 html.no-js .form-chips,
-html.no-js .form-preview,
 html.no-js .form-readiness,
 html.no-js .frota__zoom,
 html.no-js .compromisso__live {
@@ -951,7 +950,7 @@ html:not(.no-js) [data-hero-role="support-3"] {
 }
 .compromisso__quote { border-radius: 0 12px 12px 0; }
 
-/* ---------- Contato, chips, prévia ao vivo e copiar ---------- */
+/* ---------- Contato, chips e copiar ---------- */
 .contato { background: var(--v2-paper); }
 .cinfo-row {
   display: grid;
@@ -1054,44 +1053,6 @@ html:not(.no-js) [data-hero-role="support-3"] {
 }
 @media (hover: hover) and (pointer: fine) {
   .form-chip:not(.is-active):hover { border-color: var(--v2-orange); color: var(--v2-orange-deep); }
-}
-
-.form-preview {
-  border: 1px solid var(--v2-line);
-  border-radius: 10px;
-  background: #f8f9f4;
-  overflow: hidden;
-}
-.form-preview__toggle {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 11px 14px;
-  border: 0;
-  background: transparent;
-  color: var(--v2-ink);
-  font-size: .78rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 160ms ease;
-}
-.form-preview__toggle svg { transition: transform 200ms var(--v2-ease-out); }
-.form-preview__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-.form-preview__panel {
-  border-top: 1px solid var(--v2-line);
-  padding: 12px 14px;
-  background: #fff;
-}
-.form-preview__text {
-  margin: 0;
-  font-family: var(--f-corpo);
-  font-size: .78rem;
-  line-height: 1.55;
-  color: #465149;
-  white-space: pre-wrap;
-  word-break: break-word;
 }
 
 .contato .form-foot .btn {

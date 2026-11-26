@@ -25,7 +25,7 @@ python3 -m http.server 4173
 
 **c) Prévia autocontida (recomendada para revisão rápida)**
 `fluxo-previa.html` é a mesma página com CSS, JS, fontes, imagens e vídeo embutidos em um único
-arquivo (9,18 MB nesta revisão, incluindo o vídeo 720p). Abre em qualquer lugar, inclusive
+arquivo (9,17 MB nesta revisão, incluindo o vídeo 720p). Abre em qualquer lugar, inclusive
 dentro de visualizadores com sandbox, sem servidor. Para regerar após alterações:
 `python3 build-previa.py`.
 
@@ -42,7 +42,7 @@ fluxo/
 ├─ css/styles.css              # design system completo (tokens, componentes, responsivo)
 ├─ css/v2.css                  # camada visual Antigravity, movimento e responsivo
 ├─ js/main.js                  # header, menu mobile, revelação, scrollspy, formulário → WhatsApp
-├─ js/v2.js                    # filtros, lightbox, etapas, prévia e movimento V2
+├─ js/v2.js                    # filtros, lightbox, etapas e movimento V2
 ├─ tests/                      # verificações opcionais em Chromium
 ├─ fluxo-previa.html          # prévia autocontida (arquivo único, gerado)
 ├─ build-previa.py            # script que gera a prévia
@@ -135,6 +135,8 @@ e no rodapé. Nada foi redesenhado, reposicionado ou reescalado: só a cor das l
 - E-mail de orçamentos atualizado para `fluxolog.rec@gmail.com`, com assunto e mensagem
   automática no `mailto:`.
 - Cartão de eixos do hero e botão de pausa do vídeo removidos.
+- Prévia da mensagem removida do formulário; o texto do WhatsApp é gerado apenas no envio.
+- Imagem de Open Graph atualizada com uma captura da hero V2 atual.
 - Hover de “Falar com um especialista” corrigido: fundo branco e texto escuro agora usam
   a mesma camada, sem perda de contraste.
 - Revelação da Frota corrigida: contêineres observados sem depender da área visível do
@@ -154,9 +156,9 @@ carregadas depois do design system original:
   índice de serviços que acompanha o serviço visível, barras de progresso nas etapas
   do compromisso, navegação lateral por seções e parallax decorativo do hero
   (interpolação suave, apenas em ponteiro fino).
-- Interações completas: filtro de serviços sincronizado com o índice, lightbox com foco
-  preso e fundo inerte, indicador de campos válidos e prévia da mensagem gerada pelo mesmo
-  validador usado no envio ao WhatsApp.
+- Interações completas: filtros de serviços sincronizados com o índice, lightbox com foco
+  preso e fundo inerte e indicador de campos válidos. A mensagem do WhatsApp é gerada
+  apenas quando o visitante envia o formulário.
 
 Elementos novos: faixa institucional em marquee contínuo e rail lateral de navegação.
 O cartão de eixos e o botão de pausa do vídeo foram removidos a pedido da Fluxo.
@@ -209,8 +211,8 @@ CHROMIUM_PATH=/caminho/para/chromium node tests/test_navegacao.js
 ```
 
 O teste cobre larguras de celulares e tablets, inclusive paisagem, navegação do menu,
-validação real do formulário, indicador de campos válidos, prévia idêntica à mensagem
-enviada e preparação da URL do WhatsApp. O teste de Quem somos confere a introdução e
+validação real do formulário, indicador de campos válidos, ausência da prévia pública
+e preparação da URL do WhatsApp. O teste de Quem somos confere a introdução e
 a imagem em resoluções comuns de desktop, garantindo que a ficha institucional permaneça
 abaixo, sem comprimir o conteúdo. O teste de seções verifica a grade 3×2 dos serviços,
 o breakpoint do contato, legibilidade, hover do CTA do hero, ausência de rolagem horizontal,

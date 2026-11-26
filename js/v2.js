@@ -2,7 +2,7 @@
    FLUXO — CAMADA V2
    Coreografia não-uniforme, scrollspy unificado, abas com clip-path,
    spotlight de ponteiro, inspetor modal de frota com swipe, linha do tempo
-   interativa do compromisso, prévia ao vivo e toasts estilo Sonner.
+   interativa do compromisso e toasts estilo Sonner.
    ========================================================================= */
 (function () {
   'use strict';
@@ -505,7 +505,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     8. CONTATO: COPIAR, CHIPS DE CARGA, PRÉVIA AO VIVO E PRONTIDÃO
+     8. CONTATO: COPIAR, CHIPS DE CARGA E PRONTIDÃO
      ----------------------------------------------------------------------- */
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
     btn.addEventListener('click', function () {
@@ -530,9 +530,6 @@
     var cargoSelect = form.querySelector('#f-tipoCarga');
     var chips = Array.prototype.slice.call(form.querySelectorAll('[data-cargo-chips] .form-chip'));
     var readiness = document.querySelector('[data-form-readiness]');
-    var previewToggle = form.querySelector('[data-preview-toggle]');
-    var previewPanel = document.getElementById('wa-preview-body');
-    var previewText = form.querySelector('[data-preview-text]');
     var submitBtn = form.querySelector('#btn-enviar');
     var requiredIds = ['f-nome', 'f-telefone', 'f-email', 'f-tipoCarga', 'f-origem', 'f-destino'];
 
@@ -563,37 +560,12 @@
         readiness.classList.toggle('is-ready', valid === 6);
       }
 
-      if (previewText) {
-        var value = function (id) {
-          var el = document.getElementById(id);
-          return (el && el.value || '').trim() || '—';
-        };
-        previewText.textContent = form.buildMessage({
-          nome: value('f-nome'),
-          empresa: (document.getElementById('f-empresa').value || '').trim(),
-          telefone: value('f-telefone'),
-          email: value('f-email'),
-          tipoCarga: value('f-tipoCarga'),
-          origem: value('f-origem'),
-          destino: value('f-destino'),
-          mensagem: (document.getElementById('f-mensagem').value || '').trim()
-        });
-      }
       syncChips();
     }
 
     form.addEventListener('input', updateFormLive);
     form.addEventListener('change', updateFormLive);
     updateFormLive();
-
-    if (previewToggle && previewPanel) {
-      previewToggle.addEventListener('click', function () {
-        var expanded = previewToggle.getAttribute('aria-expanded') === 'true';
-        previewToggle.setAttribute('aria-expanded', String(!expanded));
-        previewPanel.hidden = expanded;
-        if (!expanded) updateFormLive();
-      });
-    }
 
     if (submitBtn) {
       var labelSpan = submitBtn.querySelector('[data-submit-label]');
