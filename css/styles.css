@@ -1475,7 +1475,7 @@ body.is-scrolled .scroll-progress{opacity:1}
 }
 
 /* Em notebooks menores, o contato permanece lado a lado quando há espaço */
-@media (min-width: 901px) and (max-width: 1099px) {
+@media (min-width: 1041px) and (max-width: 1099px) {
   .contato__grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 18px; }
   .contato__cards { grid-template-columns: 1fr; }
   .contato__photo { min-height: 110px; }
@@ -2705,10 +2705,16 @@ body { overflow-x: clip; }
 @media (max-width: 1099px) {
   .contato { padding-block: 72px !important; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .contato .contato__grid { grid-template-columns: 1fr; gap: 36px; }
   .contato .contato__intro h2 { max-width: 16ch; }
+  .contato .contato__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contato .cinfo { grid-template-columns: 44px minmax(0, 1fr); }
+  .contato .cinfo__arrow { display: none; }
   .contato .contato__photo { height: 260px; }
+}
+@media (max-width: 760px) {
+  .contato .contato__cards { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .contato { padding-block: 64px !important; }

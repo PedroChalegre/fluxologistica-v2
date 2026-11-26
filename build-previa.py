@@ -86,12 +86,16 @@ html = re.sub(r'<picture>(?:(?!</picture>).)*hero-truck(?:(?!</picture>).)*</pic
 html = re.sub(r'<picture>.*?</picture>', repl_picture, html, flags=re.S)
 
 # imgs fora de <picture> (logo, favicon no HTML)
-for m in set(re.findall(r'src="(assets/img/[\w\-.]+)"', html)):
+for m in set(re.findall(r'src="(assets/img/(?!hero-video)[\w\-.]+)"', html)):
     html = html.replace(m, data_uri(os.path.join(ROOT, m)))
 
-# vídeo do hero -> data URI (a prévia é autocontida)
-for m in set(re.findall(r'src="(assets/img/hero-video[^"]+)"', html)):
-    html = html.replace(m, data_uri(os.path.join(ROOT, m)))
+# vídeo do hero -> data URI (a prévia usa a variante 720p em todas as telas)
+video_data = data_uri(os.path.join(ROOT, 'assets/img/hero-video-720.mp4'))
+html = re.sub(
+    r'(?:<source src="assets/img/hero-video[^"]+"[^>]*>\s*)+',
+    lambda m: '<source src="' + video_data + '" type="video/mp4">',
+    html
+)
 # poster do vídeo
 for m in set(re.findall(r'poster="(assets/img/hero-video[^"]+)"', html)):
     html = html.replace(m, data_uri(os.path.join(ROOT, m)))

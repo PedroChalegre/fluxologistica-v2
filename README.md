@@ -24,9 +24,10 @@ python3 -m http.server 4173
 ```
 
 **c) Prévia autocontida (recomendada para revisão rápida)**
-`fluxo-previa.html` é a mesma página com CSS, JS, fontes e imagens embutidos em um único arquivo
-(1,8 MB). Abre em qualquer lugar, inclusive dentro de visualizadores com sandbox, sem servidor.
-Para regerar após alterações: `python3 build-previa.py`.
+`fluxo-previa.html` é a mesma página com CSS, JS, fontes, imagens e vídeo embutidos em um único
+arquivo (9,18 MB nesta revisão, incluindo o vídeo 720p). Abre em qualquer lugar, inclusive
+dentro de visualizadores com sandbox, sem servidor. Para regerar após alterações:
+`python3 build-previa.py`.
 
 **Publicação:** qualquer hospedagem estática (Netlify, Vercel, Cloudflare Pages, Hostinger, cPanel…).
 Basta enviar o conteúdo da pasta. Não há build, banco de dados nem dependências.
@@ -39,7 +40,10 @@ Basta enviar o conteúdo da pasta. Não há build, banco de dados nem dependênc
 fluxo/
 ├─ index.html                  # página completa (semântica + SEO + Open Graph + JSON-LD)
 ├─ css/styles.css              # design system completo (tokens, componentes, responsivo)
+├─ css/v2.css                  # camada visual Antigravity, movimento e responsivo
 ├─ js/main.js                  # header, menu mobile, revelação, scrollspy, formulário → WhatsApp
+├─ js/v2.js                    # filtros, lightbox, etapas, prévia e movimento V2
+├─ tests/                      # verificações opcionais em Chromium
 ├─ fluxo-previa.html          # prévia autocontida (arquivo único, gerado)
 ├─ build-previa.py            # script que gera a prévia
 ├─ PENDENCIAS.md              # o que precisa de confirmação da Fluxo
@@ -109,7 +113,8 @@ O formulário e os links abrem uma conversa para revisão e envio pelo usuário:
 automaticamente e não utilizam a API WhatsApp Business Platform, que exige uma integração de servidor.
 
 **Contatos implementados:** WhatsApp `+55 81 8348-3187` (`https://wa.me/558183483187`),
-e-mail `contato@fluxologistica.com.br` (`mailto:`), localização `Recife, Pernambuco, Brasil`.
+e-mail `fluxolog.rec@gmail.com` (`mailto:` com assunto e mensagem de orçamento pré-preenchidos),
+localização `Recife, Pernambuco, Brasil`.
 
 ---
 
@@ -127,6 +132,13 @@ e no rodapé. Nada foi redesenhado, reposicionado ou reescalado: só a cor das l
 - Foto da seção Contato com scrim próprio, zoom sutil no hover e legenda de crédito.
 - Tipografia com `text-wrap: balance/pretty`, escala de títulos reequilibrada e eyebrow mais refinado.
 - Barrinha de progresso de leitura (2px, laranja→verde) como detalhe de acabamento.
+- E-mail de orçamentos atualizado para `fluxolog.rec@gmail.com`, com assunto e mensagem
+  automática no `mailto:`.
+- Cartão de eixos do hero e botão de pausa do vídeo removidos.
+- Hover de “Falar com um especialista” corrigido: fundo branco e texto escuro agora usam
+  a mesma camada, sem perda de contraste.
+- Revelação da Frota corrigida: contêineres observados sem depender da área visível do
+  `clip-path`, com fallback de rolagem para evitar imagens permanentemente ocultas.
 
 ## 4c. Camada V2 (redesign e movimento)
 
@@ -142,9 +154,12 @@ carregadas depois do design system original:
   índice de serviços que acompanha o serviço visível, barras de progresso nas etapas
   do compromisso, navegação lateral por seções e parallax decorativo do hero
   (interpolação suave, apenas em ponteiro fino).
+- Interações completas: filtro de serviços sincronizado com o índice, lightbox com foco
+  preso e fundo inerte, indicador de campos válidos e prévia da mensagem gerada pelo mesmo
+  validador usado no envio ao WhatsApp.
 
-Elementos novos: cartão de cobertura no hero (rota Recife → Brasil com ponto animado),
-faixa institucional em marquee contínuo e rail lateral de navegação.
+Elementos novos: faixa institucional em marquee contínuo e rail lateral de navegação.
+O cartão de eixos e o botão de pausa do vídeo foram removidos a pedido da Fluxo.
 
 Decisões de movimento seguem as skills `emil-design-eng`, `animate` e
 `find-animation-opportunities` de `emilkowalski/skills`: apenas `transform`/`opacity`
@@ -160,7 +175,11 @@ mais gentil (sem movimento de posição). Nenhuma ação de teclado é animada.
 - Skip link, foco visível (`:focus-visible`), navegação completa por teclado.
 - Menu mobile com `aria-expanded`, foco preso dentro do painel, fechamento por `Esc` e
   devolução do foco ao botão.
-- `prefers-reduced-motion`: desativa animações de entrada, transições e rolagem suave.
+- Filtros de serviços com `aria-pressed` e índice sincronizado.
+- Lightbox com `aria-modal`, foco preso, fundo inerte, fechamento por `Esc` e devolução
+  do foco ao controle de origem; vídeo do hero sem controle de pausa/reprodução.
+- `prefers-reduced-motion`: desativa animações de entrada, transições, rolagem suave e
+  transformações de hover/press.
 - Ícones SVG com `aria-hidden` (decorativos) e textos alternativos descritivos nas imagens.
 
 ## 6. SEO e desempenho
@@ -190,11 +209,24 @@ CHROMIUM_PATH=/caminho/para/chromium node tests/test_navegacao.js
 ```
 
 O teste cobre larguras de celulares e tablets, inclusive paisagem, navegação do menu,
-validação do formulário e preparação da mensagem do WhatsApp. O teste de Quem somos
-confere a introdução e a imagem em resoluções comuns de desktop, garantindo que a
-ficha institucional permaneça abaixo, sem comprimir o conteúdo. O teste de seções
-verifica legibilidade, navegação e ausência de rolagem horizontal. O teste de navegação
-verifica a rolagem livre, a visibilidade do botão e o formulário com e sem JavaScript.
-`SITE_URL` pode ser
-usada para apontar para outra URL; por padrão é `http://localhost:4173`. O site em
-produção continua sem dependências.
+validação real do formulário, indicador de campos válidos, prévia idêntica à mensagem
+enviada e preparação da URL do WhatsApp. O teste de Quem somos confere a introdução e
+a imagem em resoluções comuns de desktop, garantindo que a ficha institucional permaneça
+abaixo, sem comprimir o conteúdo. O teste de seções verifica a grade 3×2 dos serviços,
+o breakpoint do contato, legibilidade, hover do CTA do hero, ausência de rolagem horizontal,
+movimento reduzido, sincronização do filtro/índice, foco e inércia da lightbox, revelação da Frota, ausência
+dos controles removidos e links de e-mail pré-preenchidos. O teste de navegação verifica a
+rolagem livre, a visibilidade do botão e o
+formulário com e sem JavaScript. `SITE_URL` pode ser usada para apontar para outra URL;
+por padrão é `http://localhost:4173`. O site em produção continua sem dependências.
+
+### Validação desta rodada
+
+Em 26/11/2026, a versão final foi verificada em Chrome headless em nove larguras efetivas
+entre 500 e 1904 px, incluindo paisagem, tablet e desktop. Foram conferidos overflow,
+imagens, erros de JavaScript, formulário, filtros, lightbox, e-mail, revelação da Frota e
+ausência dos controles removidos. A prévia autocontida passou pelo mesmo harness em
+500 e 1350 px. Capturas de hero e Frota foram revisadas em desktop, mobile e sem JavaScript.
+O Chrome headless do Windows impõe um viewport mínimo de 500 px nesta máquina; por isso,
+os testes Playwright oficiais acima foram ampliados para cobrir também 320–480 px, mas não
+foram executados aqui porque o shell não possui Node.js/Playwright instalado.

@@ -16,7 +16,7 @@ site fique 100% completo.
 ## 2. Contatos e canais
 - [ ] Confirmar se `+55 81 8348-3187` é WhatsApp e/ou telefone fixo (o número tem 8 dígitos após o DDD; hoje aparece como WhatsApp, com link `wa.me/558183483187`).
 - [ ] Existe outro telefone comercial, ramal ou horário de atendimento? (hoje nenhum horário é informado).
-- [ ] `contato@fluxologistica.com.br` está ativo e é o endereço correto para orçamentos?
+- [x] Endereço de orçamentos definido pela Fluxo: `fluxolog.rec@gmail.com`. Os links `mailto:` já abrem com assunto e mensagem automática.
 - [ ] Há Instagram, LinkedIn ou outro perfil oficial para incluir no rodapé e no JSON-LD?
 - [ ] O formulário deve continuar indo para o WhatsApp ou a empresa quer também receber por e-mail (ex.: Formspree/backend próprio)?
 
@@ -24,7 +24,7 @@ site fique 100% completo.
 - [ ] Confirmar o domínio definitivo. O site foi construído assumindo `https://fluxologistica.com.br/` em canonical, Open Graph, `sitemap.xml`, `robots.txt` e JSON-LD. Se for outro (ex.: `.com`, subdomínio Netlify), é preciso atualizar esses pontos.
 - [ ] Enviar a logo em vetor (**SVG, AI, EPS ou PDF**). O arquivo fornecido é PNG 1280×731 e foi usado exatamente como está; o vetor garante nitidez máxima em telas 4K.
 - [ ] Existe versão da logo para fundo escuro? Hoje o cabeçalho e o rodapé usam o arquivo original com filtro CSS de branqueamento (preserva forma e proporções), o que é a alternativa visualmente correta sem alterar a arte.
-- [ ] Domínio de e-mail para o `mailto:` (confirmar se o endereço usa o mesmo domínio do site).
+- [x] Domínio de e-mail definido: o `mailto:` usa `fluxolog.rec@gmail.com`.
 
 ## 4. Operação e serviços
 - [ ] Confirmar quais modalidades realmente são oferecidas hoje (as seis do briefing: transporte de cargas, entregas expressas, logística integrada, distribuição urbana, armazenagem e cargas especiais).
@@ -65,7 +65,7 @@ Ajustes aplicados nesta rodada (sem alterar conteúdo factual):
 
 - **Serviços**: cada serviço ganhou um ícone vetorial próprio (traço 1.5, mesmo kit) ao lado do índice, com preenchimento laranja no hover — a seção deixa de ser uma lista de texto e ganha um marco visual por item. Composição editorial (índice numerado + painel escuro de destaque + trilhos) mantida.
 - **Quem somos**: o texto de abertura entrou um degrau abaixo do título (alinhamento `start`), como em revista, em vez de alinhado pelo topo.
-- **Contato**: em telas médias (até 1040px) a seção passa a uma coluna com os três canais em linha e a foto em faixa; o e-mail ganhou ponto de quebra (`contato@` + domínio) para não estourar o cartão.
+- **Contato**: em telas médias (até 1040px) a seção passa a uma coluna com os três canais em linha e a foto em faixa; o e-mail ganhou ponto de quebra (`fluxolog.` + `rec@gmail.com`) para não estourar o cartão.
 - **Rodapé**: em 1024–1180px as colunas de navegação passam para 3 colunas com a marca acima; em 720px viram 2 colunas e, em 480px, uma. O e-mail não quebra mais no meio ("fluxologica.c / om.br") e a linha de copyright não fica sob o botão do WhatsApp.
 - **Hero (mobile)**: foto reposicionada para o caminhão aparecer atrás do título, scrim mais uniforme e remoção de uma linha redundante no pé do hero (a faixa escura logo abaixo já informa base e cobertura).
 
@@ -112,5 +112,25 @@ Verificado novamente em 320 → 1920px: sem rolagem horizontal, 0 imagem quebrad
 ## Prévia autocontida — nitidez da hero
 
 - O `build-previa.py` embutia qualquer imagem limitada a 1200px. Como a prévia é aberta em telas grandes, a hero aparecia serrilhada ali mesmo com o arquivo original em 2752px.
-- A hero agora é embutida em **1920px** na prévia (as demais imagens continuam em até 1200px, para a prévia não inchar). Arquivo: 1,88 MB.
+- A hero agora é embutida em **1920px** na prévia (as demais imagens continuam em até 1200px, para a prévia não inchar). Naquela rodada o arquivo ficou em 1,88 MB; a versão atual tem 9,18 MB porque também incorpora o vídeo 720p uma única vez.
 - O site em si (`index.html`) não mudou: continua servindo até 2752px via `srcset`.
+
+## Continuidade da versão Antigravity — acabamento e validação
+
+- **Serviços**: a grade voltou a ser 3×2 no desktop; o sexto cartão não ocupa mais a linha inteira.
+- **Contato**: o breakpoint de uma coluna foi alinhado a 1040px, com os três canais em linha e a foto em faixa nesse intervalo.
+- **Formulário**: o indicador considera apenas campos válidos; a prévia usa exatamente o mesmo gerador da mensagem enviada ao WhatsApp.
+- **Filtros**: o índice de serviços acompanha o filtro; o cartão de abas de corredor foi removido do hero.
+- **Lightbox e vídeo**: a lightbox prende o foco e torna o fundo inerte; o botão de pausa/reprodução do vídeo foi removido.
+- **Movimento reduzido**: além das animações, as transformações de hover/press são neutralizadas.
+- **Testes**: a cobertura permanente foi ampliada em `tests/test_mobile.js` e `tests/test_secoes.js`.
+- **Validação**: harness em Chrome headless aprovado em nove larguras efetivas (500→1904 px), sem overflow, imagens quebradas ou erros de console; a prévia autocontida passou em 500 e 1350 px. Capturas de hero e Frota revisadas em desktop, mobile e sem JavaScript. Node.js/Playwright não estão disponíveis no shell para executar os testes oficiais nesta máquina.
+
+## Ajustes solicitados — e-mail, hero e Frota
+
+- Todos os contatos visíveis e estruturados usam `fluxolog.rec@gmail.com`.
+- Os três links de e-mail abrem uma mensagem com assunto de orçamento e corpo pré-preenchido.
+- O cartão “Eixos de operação” e o botão “Pausar vídeo” foram removidos do HTML, CSS e JavaScript.
+- A seção “A operação vista de perto” não depende mais de uma área clipada para disparar a animação; as imagens da Frota são reveladas pelo contêiner e por um fallback de rolagem.
+
+Nenhuma pendência factual da empresa foi resolvida por suposição.

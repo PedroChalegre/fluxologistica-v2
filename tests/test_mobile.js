@@ -18,6 +18,10 @@ const { chromium } = require('playwright-core');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'rolagem horizontal');
       assert.equal(await page.locator('.servicos__index a').count(), 6);
       assert.equal(await page.locator('#f-nome').evaluate(el => getComputedStyle(el).fontSize), '16px');
+      const mailLinks = await page.locator('a[href^="mailto:"]').evaluateAll(links => links.map(link => link.href));
+      assert.equal(mailLinks.length, 3, 'três links de e-mail');
+      assert(mailLinks.every(href => href.startsWith('mailto:fluxolog.rec@gmail.com?subject=')), 'destinatário do e-mail');
+      assert(mailLinks.every(href => decodeURIComponent(href).includes('Solicitação de orçamento') && decodeURIComponent(href).includes('Destino:')), 'mensagem automática do e-mail');
 
       await page.locator('[data-burger]').click();
       assert.equal(await page.locator('[data-burger]').getAttribute('aria-expanded'), 'true');
@@ -32,14 +36,22 @@ const { chromium } = require('playwright-core');
 
       await page.locator('#btn-enviar').click();
       assert((await page.locator('.field.is-invalid').count()) > 0, 'validação do formulário');
-      for (const [id, value] of Object.entries({ 'f-nome': 'Ana Silva', 'f-telefone': '81987654321', 'f-email': 'ana@example.com', 'f-origem': 'Recife / PE', 'f-destino': 'Olinda / PE' })) {
+      for (const [id, value] of Object.entries({ 'f-nome': 'Ana Silva', 'f-telefone': '81987654321', 'f-email': 'email-invalido', 'f-origem': 'Recife / PE', 'f-destino': 'Olinda / PE' })) {
         await page.locator('#' + id).fill(value);
       }
       await page.locator('#f-tipoCarga').selectOption({ label: 'Carga geral' });
+      assert.equal(await page.locator('[data-form-readiness]').innerText(), '5 / 6 obrigatórios');
+      assert(!(await page.locator('[data-form-readiness]').evaluate(el => el.classList.contains('is-ready'))), 'campos inválidos não completam o indicador');
+      await page.locator('#f-email').fill('ana@example.com');
+      assert.equal(await page.locator('[data-form-readiness]').innerText(), '6 / 6 obrigatórios');
+      assert(await page.locator('[data-form-readiness]').evaluate(el => el.classList.contains('is-ready')), 'campos válidos completam o indicador');
+      await page.locator('[data-preview-toggle]').click();
+      const preview = await page.locator('[data-preview-text]').textContent();
       await page.locator('#btn-enviar').click();
       const url = await page.evaluate(() => window.testWhatsAppUrl);
       assert(url && url.startsWith('https://wa.me/558183483187?text='));
       assert(decodeURIComponent(url).includes('Ana Silva'));
+      assert.equal(decodeURIComponent(url).split('?text=')[1], preview, 'prévia idêntica à mensagem enviada');
       assert.deepEqual(errors, []);
       console.log(`OK ${width}x${height}`);
       await page.close();

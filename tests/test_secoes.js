@@ -25,14 +25,36 @@ const { chromium } = require('playwright-core');
         }
         assert.equal(await page.locator('.servicos__index a').count(), 6);
         assert.equal(await page.locator('.servicos__list article').count(), 6);
-        const boxes = await Promise.all(['02', '03', '04'].map(id => page.locator('#servico-' + id).boundingBox()));
+        const boxes = await Promise.all(['01', '02', '03', '04', '05', '06'].map(id => page.locator('#servico-' + id).boundingBox()));
         if (width >= 1100) {
-          assert(Math.abs(boxes[0].y - boxes[2].y) < 1, 'três cartões por linha no desktop');
+          assert(boxes.every(box => box), 'cartões de serviço visíveis');
+          assert(Math.abs(boxes[0].y - boxes[2].y) < 1 && Math.abs(boxes[3].y - boxes[5].y) < 1, 'grade 3×2 no desktop');
+          assert(boxes[0].x < boxes[1].x && boxes[1].x < boxes[2].x && boxes[3].y > boxes[0].y, 'ordem da grade de serviços');
         } else if (width >= 768) {
           assert(Math.abs(boxes[0].y - boxes[1].y) < 1 && boxes[2].y > boxes[0].y, 'dois cartões por linha no tablet');
         } else {
           assert(boxes[1].y > boxes[0].y && boxes[2].y > boxes[1].y, 'cartões empilhados no celular');
         }
+        const contactColumns = await page.locator('.contato__grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+        assert.equal(contactColumns, width >= 1041 ? 2 : 1, 'colunas do contato conforme o breakpoint');
+        assert.equal(await page.locator('[data-hero-panel], [data-corridor], [data-video-toggle]').count(), 0, 'controles removidos ausentes');
+        const mailLinks = await page.locator('a[href^="mailto:"]').evaluateAll(links => links.map(link => link.href));
+        assert.equal(mailLinks.length, 3, 'três links de e-mail');
+        assert(mailLinks.every(href => href.startsWith('mailto:fluxolog.rec@gmail.com?subject=')), 'destinatário do e-mail');
+        assert(mailLinks.every(href => decodeURIComponent(href).includes('Solicitação de orçamento') && decodeURIComponent(href).includes('Nome:')), 'mensagem automática do e-mail');
+        assert((await page.locator('.cinfo__value--mail').textContent()).includes('fluxolog.rec@gmail.com'), 'e-mail visível atualizado');
+        if (javaScriptEnabled) {
+          const button = page.locator('.btn').first();
+          await button.hover();
+          assert.equal(await button.evaluate(el => getComputedStyle(el).transform), 'none', 'hover sem transformação com movimento reduzido');
+        }
+        const specialistButton = page.locator('.hero__actions .btn--ghost');
+        await specialistButton.hover();
+        await page.waitForFunction(() => {
+          const button = document.querySelector('.hero__actions .btn--ghost');
+          return getComputedStyle(button).color === 'rgb(32, 39, 34)' &&
+            getComputedStyle(button, '::before').backgroundColor === 'rgb(255, 255, 255)';
+        }, null, { timeout: 2000 });
         for (const link of await page.locator('.serv-card__link').all()) {
           assert(await link.isVisible());
           assert((await link.boundingBox()).height >= 44, 'alvo de toque do WhatsApp');
@@ -46,6 +68,47 @@ const { chromium } = require('playwright-core');
       }
       console.log(`OK seções ${width}x${height}, com e sem JavaScript`);
     }
+
+    const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: 'no-preference' });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(process.env.SITE_URL || 'http://localhost:4173', { waitUntil: 'load' });
+
+    await page.locator('[data-filter="transporte"]').click();
+    const filterState = await page.evaluate(() => {
+      const articles = Array.from(document.querySelectorAll('.servicos__list article'));
+      const links = Array.from(document.querySelectorAll('.servicos__index a'));
+      return {
+        visible: articles.filter(article => !article.classList.contains('serv-is-hidden')).length,
+        hiddenLinks: links.filter(link => link.classList.contains('is-filtered')).length,
+        synchronized: links.every(link => {
+          const article = document.querySelector(link.getAttribute('href'));
+          const matches = article && (article.getAttribute('data-cat') || '').split(/\s+/).includes('transporte');
+          return link.classList.contains('is-filtered') === !matches;
+        })
+      };
+    });
+    assert.deepEqual(filterState, { visible: 2, hiddenLinks: 4, synchronized: true });
+
+    const firstFleetButton = page.locator('.frota__zoom').first();
+    await firstFleetButton.click();
+    await page.waitForFunction(() => !document.getElementById('frota-lightbox').hidden);
+    assert(await page.locator('main').evaluate(el => el.inert), 'fundo inerte com a lightbox aberta');
+    await page.waitForFunction(() => document.getElementById('frota-lightbox').contains(document.activeElement));
+    await page.keyboard.press('Shift+Tab');
+    assert(await page.evaluate(() => document.getElementById('frota-lightbox').contains(document.activeElement)), 'foco preso na lightbox');
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => document.getElementById('frota-lightbox').hidden);
+    await page.waitForFunction(() => document.activeElement && document.activeElement.matches('.frota__zoom'));
+
+    await page.locator('.frota__mosaic').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('.frota__cell--main').classList.contains('is-in'));
+    await page.waitForFunction(() => !getComputedStyle(document.querySelector('.frota__cell--main')).clipPath.includes('100%'));
+    assert(await page.locator('.frota__cell').evaluateAll(cells => cells.every(cell => cell.classList.contains('is-in'))), 'todas as imagens da Frota reveladas');
+
+    assert.deepEqual(errors, []);
+    await page.close();
+    console.log('OK interações, acessibilidade, e-mail e Frota');
   } finally {
     await browser.close();
   }
