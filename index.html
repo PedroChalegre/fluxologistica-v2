@@ -39,6 +39,7 @@
 <link rel="preload" href="assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css?v=17">
+<link rel="stylesheet" href="css/v2.css?v=1">
 
 <link rel="preload" as="image" href="assets/img/hero-truck-1920.webp" media="(min-width:641px)" imagesrcset="assets/img/hero-truck-768.webp 768w, assets/img/hero-truck-960.webp 960w, assets/img/hero-truck-1280.webp 1280w, assets/img/hero-truck-1440.webp 1440w, assets/img/hero-truck-1920.webp 1920w, assets/img/hero-truck-2752.webp 2752w" imagesizes="100vw" type="image/webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/hero-truck-mobile-960.webp" media="(max-width:640px)" imagesrcset="assets/img/hero-truck-mobile-480.webp 480w, assets/img/hero-truck-mobile-640.webp 640w, assets/img/hero-truck-mobile-760.webp 760w, assets/img/hero-truck-mobile-960.webp 960w" imagesizes="100vw" type="image/webp" fetchpriority="high">
@@ -75,6 +76,16 @@
 
 <a class="skip-link" href="#main">Ir para o conteúdo principal</a>
 <div class="scroll-progress" aria-hidden="true" data-progress></div>
+
+<nav class="section-rail" aria-label="Navegação por seções" data-rail>
+  <a href="#inicio" aria-label="Início"><span></span></a>
+  <a href="#empresa" aria-label="Empresa"><span></span></a>
+  <a href="#servicos" aria-label="Serviços"><span></span></a>
+  <a href="#diferenciais" aria-label="Diferenciais"><span></span></a>
+  <a href="#frota" aria-label="Frota"><span></span></a>
+  <a href="#compromisso" aria-label="Compromisso"><span></span></a>
+  <a href="#contato" aria-label="Contato"><span></span></a>
+</nav>
 
 <!-- ===================== HEADER ===================== -->
 <header class="header" id="header" data-header>
@@ -192,6 +203,32 @@
         </div>
       </div>
     </div>
+
+    <aside class="hero__panel" aria-hidden="true" data-hero-panel>
+      <div class="hero__panel-head">
+        <span class="hero__panel-dot"></span>
+        <span>Operação em movimento</span>
+        <span class="hero__panel-code">BR · 01</span>
+      </div>
+      <div class="hero__panel-map">
+        <svg viewBox="0 0 280 132" fill="none" preserveAspectRatio="none">
+          <path class="grid" d="M0 33H280M0 66H280M0 99H280M70 0V132M140 0V132M210 0V132"/>
+          <path class="base" d="M26 96 C 92 96 104 38 166 38 S 232 74 262 38"/>
+          <path class="route" d="M26 96 C 92 96 104 38 166 38 S 232 74 262 38"/>
+          <circle class="origin" cx="26" cy="96" r="5"/>
+          <circle class="dest" cx="262" cy="38" r="5"/>
+          <circle class="traveler" cx="0" cy="0" r="4" fill="#fff"/>
+        </svg>
+        <span class="map-label map-label--start">Recife</span>
+        <span class="map-label map-label--end">Todo o Brasil</span>
+      </div>
+      <ul class="hero__panel-list">
+        <li><span>Norte e Nordeste</span><i></i></li>
+        <li><span>Centro-Oeste e Sudeste</span><i></i></li>
+        <li><span>Sul</span><i></i></li>
+      </ul>
+      <p class="hero__panel-foot">Rotas planejadas a partir de Pernambuco</p>
+    </aside>
   </div>
 
   <div class="hero__scroll" aria-hidden="true">Role para continuar</div>
@@ -200,21 +237,31 @@
 <!-- ===================== FAIXA INSTITUCIONAL ===================== -->
 <aside class="strip" aria-label="Resumo dos serviços">
   <div class="strip__inner">
-    <div class="strip__item">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 16h11V6H2v10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 9h4l4 4v3h-8V9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>
-      <span>Transporte <strong>rodoviário</strong></span>
-    </div>
-    <div class="strip__item">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.6"/></svg>
-      <span>Atuação <strong>nacional</strong></span>
-    </div>
-    <div class="strip__item">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 4.5 6v6c0 4.6 3.2 7.9 7.5 9.2 4.3-1.3 7.5-4.6 7.5-9.2V6L12 2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.6 11.8 2.4 2.4 4.4-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Operações <strong>acompanhadas</strong></span>
-    </div>
-    <div class="strip__item">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9.5L12 4l8 5.5V19H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 19v-5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <span>Base em <strong>Recife · PE</strong></span>
+    <div class="strip__track">
+      <div class="strip__group">
+        <div class="strip__item">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 16h11V6H2v10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 9h4l4 4v3h-8V9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Transporte <strong>rodoviário</strong></span>
+        </div>
+        <div class="strip__item">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Atuação <strong>nacional</strong></span>
+        </div>
+        <div class="strip__item">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 4.5 6v6c0 4.6 3.2 7.9 7.5 9.2 4.3-1.3 7.5-4.6 7.5-9.2V6L12 2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.6 11.8 2.4 2.4 4.4-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Operações <strong>acompanhadas</strong></span>
+        </div>
+        <div class="strip__item">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9.5L12 4l8 5.5V19H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 19v-5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>Base em <strong>Recife · PE</strong></span>
+        </div>
+      </div>
+      <div class="strip__group" aria-hidden="true">
+        <div class="strip__item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 16h11V6H2v10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 9h4l4 4v3h-8V9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Transporte <strong>rodoviário</strong></span></div>
+        <div class="strip__item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.6"/></svg><span>Atuação <strong>nacional</strong></span></div>
+        <div class="strip__item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 4.5 6v6c0 4.6 3.2 7.9 7.5 9.2 4.3-1.3 7.5-4.6 7.5-9.2V6L12 2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Operações <strong>acompanhadas</strong></span></div>
+        <div class="strip__item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9.5L12 4l8 5.5V19H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Base em <strong>Recife · PE</strong></span></div>
+      </div>
     </div>
   </div>
 </aside>
@@ -863,5 +910,6 @@
 </button>
 
 <script src="js/main.js?v=3" defer></script>
+<script src="js/v2.js?v=1" defer></script>
 </body>
 </html>

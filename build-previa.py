@@ -6,7 +6,9 @@ import base64, mimetypes, os, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 css  = open(os.path.join(ROOT, 'css/styles.css'), encoding='utf-8').read()
+css_v2 = open(os.path.join(ROOT, 'css/v2.css'), encoding='utf-8').read()
 js   = open(os.path.join(ROOT, 'js/main.js'), encoding='utf-8').read()
+js_v2 = open(os.path.join(ROOT, 'js/v2.js'), encoding='utf-8').read()
 
 def data_uri(path):
     mime = mimetypes.guess_type(path)[0] or 'application/octet-stream'
@@ -34,7 +36,8 @@ for part in parts:
         p = os.path.normpath(os.path.join(ROOT, 'css', url))
         part = part.replace(url, data_uri(p))
     novo_css.append(part)
-css_inline = ''.join(novo_css)
+css_inline = ''.join(novo_css) + '\n' + css_v2
+js = js + '\n' + js_v2
 
 # 2) imagens -> data URI (maior variante webp disponível até 1200px; logo e ícones em png)
 def biggest_variant(base):
@@ -98,6 +101,8 @@ html = re.sub(r'<link rel="stylesheet" href="css/styles\.css(?:\?[^\"]*)?">',
               lambda m: '<style>\n' + css_inline + '\n</style>', html)
 html = re.sub(r'<script src="js/main\.js(?:\?[^"]*)?" defer></script>',
               lambda m: '<script>\n' + js + '\n</script>', html)
+html = re.sub(r'<link rel="stylesheet" href="css/v2\.css(?:\?[^"]*)?">\n?', '', html)
+html = re.sub(r'<script src="js/v2\.js(?:\?[^"]*)?" defer></script>\n?', '', html)
 # remove preloads (não fazem sentido com data URI)
 html = re.sub(r'<link rel="preload"[^>]*>\n?', '', html)
 html = re.sub(r'<link rel="icon"[^>]*>\n?', '', html)

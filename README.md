@@ -128,6 +128,32 @@ e no rodapé. Nada foi redesenhado, reposicionado ou reescalado: só a cor das l
 - Tipografia com `text-wrap: balance/pretty`, escala de títulos reequilibrada e eyebrow mais refinado.
 - Barrinha de progresso de leitura (2px, laranja→verde) como detalhe de acabamento.
 
+## 4c. Camada V2 (redesign e movimento)
+
+A v2 mantém o HTML, o conteúdo e as funcionalidades da v1 e adiciona duas camadas isoladas,
+carregadas depois do design system original:
+
+- `css/v2.css` — novo sistema visual: contraste alto (tinta `#101614`, papel `#f7f6f1`,
+  laranja `#ff5b24`, verde-lima `#c9f27b`), tipografia editorial com escala maior,
+  textura de grade sutil, cantos arredondados, cartões com hover/press e hierarquia
+  numerada nas seções (`01 / 06` ... `06 / 06`). Neutraliza os "painéis de tela cheia"
+  da geração anterior (`display: contents`) para que a leitura volte a ser contínua.
+- `js/v2.js` — movimento com propósito: stagger de 60 ms nas entradas em grupo,
+  índice de serviços que acompanha o serviço visível, barras de progresso nas etapas
+  do compromisso, navegação lateral por seções e parallax decorativo do hero
+  (interpolação suave, apenas em ponteiro fino).
+
+Elementos novos: cartão de cobertura no hero (rota Recife → Brasil com ponto animado),
+faixa institucional em marquee contínuo e rail lateral de navegação.
+
+Decisões de movimento seguem as skills `emil-design-eng`, `animate` e
+`find-animation-opportunities` de `emilkowalski/skills`: apenas `transform`/`opacity`
+(com `clip-path` nas revelações de imagem), curvas customizadas
+(`--v2-ease-out`, `--v2-ease-in-out`), entradas em `ease-out`, feedback de pressão em
+`scale(0.97)`, transições de UI abaixo de 300 ms, hover protegido por
+`@media (hover: hover) and (pointer: fine)` e `prefers-reduced-motion` com versão
+mais gentil (sem movimento de posição). Nenhuma ação de teclado é animada.
+
 ## 5. Acessibilidade e movimento
 
 - HTML semântico, um único `<h1>`, hierarquia de headings coerente.
