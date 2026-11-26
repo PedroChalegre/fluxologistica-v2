@@ -18,6 +18,7 @@ const { chromium } = require('playwright-core');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'rolagem horizontal');
       assert.equal(await page.locator('.servicos__index a').count(), 6);
       assert.equal(await page.locator('#f-nome').evaluate(el => getComputedStyle(el).fontSize), '16px');
+      assert.equal(await page.locator('.hero__inner').evaluate(el => getComputedStyle(el).textAlign), width <= 640 ? 'center' : 'start', 'alinhamento do hero');
       assert.equal(await page.locator('[data-wa-preview], [data-preview-toggle], [data-preview-text]').count(), 0, 'prévia da mensagem removida');
       const mailLinks = await page.locator('a[href^="mailto:"]').evaluateAll(links => links.map(link => link.href));
       assert.equal(mailLinks.length, 3, 'três links de e-mail');

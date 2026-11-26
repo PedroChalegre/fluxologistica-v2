@@ -259,7 +259,12 @@ html:not(.no-js) [data-hero-role="support-3"] {
 }
 @media (max-width: 640px) {
   .hero { min-height: auto; padding-bottom: 56px; }
-  .hero h1 { font-size: clamp(2.6rem, 11vw, 3.8rem); letter-spacing: -.045em; }
+  .hero__inner { margin-inline: auto; text-align: center; }
+  .hero h1 { margin-inline: auto; font-size: clamp(2.6rem, 11vw, 3.8rem); letter-spacing: -.045em; }
+  .hero__text { margin-inline: auto; }
+  .hero__actions,
+  .hero__foot { justify-content: center; }
+  .hero__route { align-items: center; justify-content: center; text-align: center; }
 }
 
 /* ---------- Faixa institucional em marquee ---------- */

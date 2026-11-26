@@ -135,6 +135,7 @@ e no rodapé. Nada foi redesenhado, reposicionado ou reescalado: só a cor das l
 - E-mail de orçamentos atualizado para `fluxolog.rec@gmail.com`, com assunto e mensagem
   automática no `mailto:`.
 - Cartão de eixos do hero e botão de pausa do vídeo removidos.
+- Conteúdo do hero centralizado no mobile, incluindo título, texto, botões e linha de cobertura.
 - Prévia da mensagem removida do formulário; o texto do WhatsApp é gerado apenas no envio.
 - Imagem de Open Graph atualizada com uma captura da hero V2 atual.
 - Hover de “Falar com um especialista” corrigido: fundo branco e texto escuro agora usam
