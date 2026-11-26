@@ -1,0 +1,174 @@
+# Fluxo Logística e Transportes — site institucional
+
+Projeto de site institucional one-page, 100% estático (HTML + CSS + JS puros, sem dependências),
+desenvolvido com direção de arte autoral para a Fluxo Logística e Transportes — Recife / PE.
+
+Conceito visual: **MOVIMENTO · CONEXÃO · EFICIÊNCIA**
+(rotas, linhas de percurso, continuidade e contraste entre áreas claras e escuras).
+
+---
+
+## 1. Como visualizar
+
+O site é estático. Duas formas:
+
+**a) Direto no navegador**
+Abra `index.html` no navegador. Todos os arquivos são locais (fontes, imagens, CSS e JS),
+então ele funciona inclusive com `file://` (as fontes locais carregam normalmente em Chrome/Edge/Firefox).
+
+**b) Servidor local (recomendado para testar performance/SEO)**
+```bash
+cd fluxo
+python3 -m http.server 4173
+# abra http://localhost:4173
+```
+
+**c) Prévia autocontida (recomendada para revisão rápida)**
+`fluxo-previa.html` é a mesma página com CSS, JS, fontes e imagens embutidos em um único arquivo
+(1,8 MB). Abre em qualquer lugar, inclusive dentro de visualizadores com sandbox, sem servidor.
+Para regerar após alterações: `python3 build-previa.py`.
+
+**Publicação:** qualquer hospedagem estática (Netlify, Vercel, Cloudflare Pages, Hostinger, cPanel…).
+Basta enviar o conteúdo da pasta. Não há build, banco de dados nem dependências.
+
+---
+
+## 2. Estrutura de arquivos
+
+```
+fluxo/
+├─ index.html                  # página completa (semântica + SEO + Open Graph + JSON-LD)
+├─ css/styles.css              # design system completo (tokens, componentes, responsivo)
+├─ js/main.js                  # header, menu mobile, revelação, scrollspy, formulário → WhatsApp
+├─ fluxo-previa.html          # prévia autocontida (arquivo único, gerado)
+├─ build-previa.py            # script que gera a prévia
+├─ PENDENCIAS.md              # o que precisa de confirmação da Fluxo
+├─ favicon.ico / favicon.png      # ícones com o símbolo da logo da Fluxo
+├─ robots.txt / sitemap.xml
+├─ logo.png                    # arquivo original da logo, exatamente como fornecido
+└─ assets/
+   ├─ fonts/                   # Manrope + Inter self-hosted (woff2, subset latin/latin-ext)
+   └─ img/
+      ├─ logo-fluxo*.png       # logo recortada (sem redesenho, mesmas proporções)
+      ├─ hero-truck-*.webp/jpg          # 1 · Hero — caminhão em rodovia
+      ├─ empresa-cd-*.webp/jpg          # 2 · Empresa — centro de distribuição
+      ├─ servicos-operacao-*.webp/jpg   # 3 · Serviços — movimentação de mercadorias
+      ├─ diferenciais-rotas-*.webp/jpg  # 4 · Diferenciais — rotas/conexões (aérea noturna)
+      ├─ frota-caminhoes-*.webp/jpg     # 5 · Frota — caminhões no pátio ao anoitecer
+      ├─ frota-carregamento-*.webp/jpg  # 5b · Frota — carga e descarga na doca
+      ├─ frota-armazem-*.webp/jpg       # 5c · Frota — armazenagem
+      ├─ contato-recife-*.webp/jpg      # 6 · Contato — cena profissional no Recife
+      ├─ og-fluxo-hero.jpg              # captura do hero para compartilhamento (1200×630)
+      ├─ og-fluxo.jpg                   # endereço anterior, atualizado com a mesma imagem
+      └─ favicon-48.png, icon-192.png, apple-touch-icon.png
+```
+
+Cada imagem é entregue em WebP + JPEG e em 2–3 larguras, servidas por `<picture>` + `srcset`.
+Imagens abaixo da dobra usam `loading="lazy"`; o hero é pré-carregado com `fetchpriority="high"`.
+
+---
+
+## 3. Identidade visual
+
+| Token | Cor | Uso |
+|---|---|---|
+| Laranja | `#C7501D` | ações, destaques, palavras-chave, detalhes de rota |
+| Verde | `#5BB540` | ícones de diferenciais, microdetalhes, confirmações |
+| Grafite | `#252927` | seções escuras, rodapé, tipografia |
+| Branco | `#FFFFFF` | respiro, formulário |
+| Cinza-claro | `#F3F4F1` | seções de apoio, cards de serviço |
+
+Tipografia: **Manrope** (títulos e chamadas, pesos 400–800) e **Inter** (textos, navegação,
+formulários, dados técnicos, pesos 300–700). Ambas self-hosted em `assets/fonts`, com
+`font-display: swap` e `preload` dos pesos críticos.
+
+Elementos autorais: linhas de percurso (SVG) nas seções Serviços e Compromisso, "pulso" de rota
+animado no rodapé do hero, numeração editorial dos serviços e dos pilares, mosaico assimétrico
+na seção Frota e faixa institucional em grafite logo após o hero.
+
+---
+
+## 4. Formulário → WhatsApp (funcional, sem backend)
+
+O envio **não simula** um servidor. O fluxo é:
+
+1. Validação client-side dos campos obrigatórios: nome (com sobrenome), telefone (DDD + número,
+   com máscara `(81) 98348-3187`), e-mail (regex), tipo de carga (select), origem e destino.
+2. Feedback visual por campo: borda vermelha + mensagem específica; borda verde quando válido.
+3. Se houver erro, a página foca e rola até o primeiro campo inválido e informa no bloco de status
+   (`role="status"`, `aria-live="polite"`).
+4. Com tudo válido, é montada uma mensagem organizada (nome, empresa, telefone, e-mail, tipo de
+   carga, origem, destino, informações adicionais) e codificada com `encodeURIComponent`
+   (acentos e espaços corretos). O link `https://wa.me/558183483187?text=…` é aberto em nova aba.
+5. Um link de contingência aparece no status, para o caso de o navegador bloquear pop-ups.
+
+O formulário usa o número no atributo `data-wa` (`558183483187`). Os links diretos dos serviços
+e de contato ficam no `index.html` e também precisam ser atualizados caso o número mude.
+Cada serviço abre o link oficial `wa.me` com uma mensagem própria, já codificada em UTF-8.
+O formulário e os links abrem uma conversa para revisão e envio pelo usuário: não enviam mensagens
+automaticamente e não utilizam a API WhatsApp Business Platform, que exige uma integração de servidor.
+
+**Contatos implementados:** WhatsApp `+55 81 8348-3187` (`https://wa.me/558183483187`),
+e-mail `contato@fluxologistica.com.br` (`mailto:`), localização `Recife, Pernambuco, Brasil`.
+
+---
+
+## 3b. Versões da logo
+`assets/img/logo-fluxo*.png` são recortes do **arquivo original, sem redesenho**.
+`assets/img/logo-fluxo-branca*.png` é a mesma arte com as letras, o descritivo e as linhas
+convertidos em branco, **preservando o globo verde** — usada no cabeçalho sobre o hero escuro
+e no rodapé. Nada foi redesenhado, reposicionado ou reescalado: só a cor das letras mudou.
+
+## 4b. Refinos desta revisão
+- Scrim da seção Diferenciais recalibrado (a foto estava quase invisível) e cards com leve véu para legibilidade.
+- Imagem de Diferenciais refeita: rodovia ao anoitecer com um caminhão, no lugar do emaranhado neon.
+- Imagem de Frota refeita: caminhões cab-over realistas, sem emblemas e sem deformações.
+- Rodapé do hero sem repetição da localização (já presente no topo), mais respiro vertical.
+- Foto da seção Contato com scrim próprio, zoom sutil no hover e legenda de crédito.
+- Tipografia com `text-wrap: balance/pretty`, escala de títulos reequilibrada e eyebrow mais refinado.
+- Barrinha de progresso de leitura (2px, laranja→verde) como detalhe de acabamento.
+
+## 5. Acessibilidade e movimento
+
+- HTML semântico, um único `<h1>`, hierarquia de headings coerente.
+- Skip link, foco visível (`:focus-visible`), navegação completa por teclado.
+- Menu mobile com `aria-expanded`, foco preso dentro do painel, fechamento por `Esc` e
+  devolução do foco ao botão.
+- `prefers-reduced-motion`: desativa animações de entrada, transições e rolagem suave.
+- Ícones SVG com `aria-hidden` (decorativos) e textos alternativos descritivos nas imagens.
+
+## 6. SEO e desempenho
+
+- `<title>`, meta description, canonical, Open Graph e Twitter Card.
+- JSON-LD `LocalBusiness` com localidade, área de atendimento e contatos, sem endereço ou horários não confirmados.
+- `robots.txt` + `sitemap.xml`. Confirme o domínio definitivo antes de publicar; Google e redes sociais podem levar tempo para atualizar títulos e prévias em cache.
+- Zero bibliotecas externas, zero requisições a terceiros (fontes e imagens locais).
+- Carga inicial medida: ~570 KB com cache desativado (CSS + JS + fontes + imagem do hero).
+
+---
+
+## 7. Pontos que dependem de confirmação da Fluxo
+
+Ver a lista entregue no chat e o arquivo `PENDENCIAS.md`.
+
+### Teste de responsividade (opcional)
+
+Com Node.js, um navegador Chromium e o servidor local ativo, instale `playwright-core`
+para desenvolvimento (`npm install --no-save --no-package-lock playwright-core`) e execute:
+
+```bash
+CHROMIUM_PATH=/caminho/para/chromium node tests/test_mobile.js
+CHROMIUM_PATH=/caminho/para/chromium node tests/test_empresa.js
+CHROMIUM_PATH=/caminho/para/chromium node tests/test_secoes.js
+CHROMIUM_PATH=/caminho/para/chromium node tests/test_navegacao.js
+```
+
+O teste cobre larguras de celulares e tablets, inclusive paisagem, navegação do menu,
+validação do formulário e preparação da mensagem do WhatsApp. O teste de Quem somos
+confere a introdução e a imagem em resoluções comuns de desktop, garantindo que a
+ficha institucional permaneça abaixo, sem comprimir o conteúdo. O teste de seções
+verifica legibilidade, navegação e ausência de rolagem horizontal. O teste de navegação
+verifica a rolagem livre, a visibilidade do botão e o formulário com e sem JavaScript.
+`SITE_URL` pode ser
+usada para apontar para outra URL; por padrão é `http://localhost:4173`. O site em
+produção continua sem dependências.

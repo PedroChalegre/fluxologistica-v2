@@ -1,0 +1,50 @@
+// Testes opcionais em navegador: consulte o README para os requisitos.
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright-core');
+
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH || undefined,
+    headless: true,
+    args: ['--no-sandbox', '--disable-dev-shm-usage'],
+  });
+  try {
+    for (const [width, height] of [[320, 568], [375, 667], [390, 844], [667, 375], [768, 1024], [960, 600]]) {
+      const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await page.addInitScript(() => { window.open = url => { window.testWhatsAppUrl = url; return {}; }; });
+      await page.goto(process.env.SITE_URL || 'http://localhost:4173', { waitUntil: 'load' });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'rolagem horizontal');
+      assert.equal(await page.locator('.servicos__index a').count(), 6);
+      assert.equal(await page.locator('#f-nome').evaluate(el => getComputedStyle(el).fontSize), '16px');
+
+      await page.locator('[data-burger]').click();
+      assert.equal(await page.locator('[data-burger]').getAttribute('aria-expanded'), 'true');
+      // Em telas baixas, cada item deve ser acessível rolando a área do menu.
+      for (const link of await page.locator('#mobile-menu a').all()) {
+        await link.scrollIntoViewIfNeeded();
+        const box = await link.boundingBox();
+        assert(box && box.y >= 0 && box.y + box.height <= height + 2, 'link do menu inacessível: ' + JSON.stringify({ width, height, box, text: await link.innerText() }));
+      }
+      await page.locator('#mobile-menu a[href="#contato"]').first().click();
+      assert.equal(await page.locator('[data-burger]').getAttribute('aria-expanded'), 'false');
+
+      await page.locator('#btn-enviar').click();
+      assert((await page.locator('.field.is-invalid').count()) > 0, 'validação do formulário');
+      for (const [id, value] of Object.entries({ 'f-nome': 'Ana Silva', 'f-telefone': '81987654321', 'f-email': 'ana@example.com', 'f-origem': 'Recife / PE', 'f-destino': 'Olinda / PE' })) {
+        await page.locator('#' + id).fill(value);
+      }
+      await page.locator('#f-tipoCarga').selectOption({ label: 'Carga geral' });
+      await page.locator('#btn-enviar').click();
+      const url = await page.evaluate(() => window.testWhatsAppUrl);
+      assert(url && url.startsWith('https://wa.me/558183483187?text='));
+      assert(decodeURIComponent(url).includes('Ana Silva'));
+      assert.deepEqual(errors, []);
+      console.log(`OK ${width}x${height}`);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

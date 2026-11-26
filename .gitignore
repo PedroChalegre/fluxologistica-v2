@@ -1,0 +1,5 @@
+﻿# Backups locais e arquivos de prévia não necessários à publicação
+backup-*/
+fluxo-previa.html
+.DS_Store
+Thumbs.db
