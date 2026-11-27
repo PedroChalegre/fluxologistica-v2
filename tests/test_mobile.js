@@ -38,9 +38,23 @@ const { chromium } = require('playwright-core');
 
       await page.locator('#btn-enviar').click();
       assert((await page.locator('.field.is-invalid').count()) > 0, 'validação do formulário');
-      for (const [id, value] of Object.entries({ 'f-nome': 'Ana Silva', 'f-telefone': '81987654321', 'f-email': 'email-invalido', 'f-origem': 'Recife / PE', 'f-destino': 'Olinda / PE' })) {
+      for (const [id, value] of Object.entries({ 'f-nome': 'Ana Silva', 'f-telefone': '81987654321', 'f-email': 'email-invalido' })) {
         await page.locator('#' + id).fill(value);
       }
+      assert(await page.locator('#f-origem').isDisabled(), 'cidade bloqueada antes de escolher a UF');
+      await page.locator('#f-uf-origem').selectOption('PE');
+      assert(!(await page.locator('#f-origem').isDisabled()), 'cidade liberada após escolher a UF');
+      const pernambucoCities = await page.locator('#f-cidades-origem option').evaluateAll(options => options.map(option => option.value));
+      assert(pernambucoCities.includes('Recife') && !pernambucoCities.includes('São Paulo'), 'cidades filtradas pela UF de origem');
+      await page.locator('#f-origem').fill('Recife');
+      await page.locator('#f-uf-origem').selectOption('SP');
+      assert.equal(await page.locator('#f-origem').inputValue(), '', 'cidade anterior limpa ao trocar a UF');
+      const saoPauloCities = await page.locator('#f-cidades-origem option').evaluateAll(options => options.map(option => option.value));
+      assert(saoPauloCities.includes('São Paulo') && !saoPauloCities.includes('Recife'), 'cidades atualizadas para a nova UF');
+      await page.locator('#f-uf-origem').selectOption('PE');
+      await page.locator('#f-origem').fill('Recife');
+      await page.locator('#f-uf-destino').selectOption('PE');
+      await page.locator('#f-destino').fill('Olinda');
       await page.locator('#f-tipoCarga').selectOption({ label: 'Carga geral' });
       assert.equal(await page.locator('[data-form-readiness]').innerText(), '5 / 6 obrigatórios');
       assert(!(await page.locator('[data-form-readiness]').evaluate(el => el.classList.contains('is-ready'))), 'campos inválidos não completam o indicador');

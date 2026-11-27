@@ -39,9 +39,13 @@ const site = process.env.SITE_URL || 'http://localhost:4173';
       assert(visible, 'botão do formulário cortado ou coberto');
       await button.click();
       assert((await page.locator('.field.is-invalid').count()) > 0);
-      for (const [id, value] of Object.entries({ 'f-nome': 'Ana Silva', 'f-telefone': '81987654321', 'f-email': 'ana@example.com', 'f-origem': 'Recife / PE', 'f-destino': 'Olinda / PE' })) {
+      for (const [id, value] of Object.entries({ 'f-nome': 'Ana Silva', 'f-telefone': '81987654321', 'f-email': 'ana@example.com' })) {
         await page.locator('#' + id).fill(value);
       }
+      await page.locator('#f-uf-origem').selectOption('PE');
+      await page.locator('#f-origem').fill('Recife');
+      await page.locator('#f-uf-destino').selectOption('PE');
+      await page.locator('#f-destino').fill('Olinda');
       await page.locator('#f-tipoCarga').selectOption({ label: 'Carga geral' });
       await button.click();
       const url = await page.evaluate(() => window.testWhatsAppUrl);

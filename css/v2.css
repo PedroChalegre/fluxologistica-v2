@@ -674,10 +674,10 @@ html:not(.no-js) [data-hero-role="support-3"] {
   opacity: 0;
   transition: opacity 220ms ease;
 }
-.dif > *:not(.dif__glow) { position: relative; z-index: 1; }
+.dif > *:not(.dif__glow):not(.dif__number) { position: relative; z-index: 1; }
 .dif h3 { font-size: 1.12rem; color: #fff; letter-spacing: -.02em; }
 .dif p { font-size: 1rem; line-height: 1.6; color: rgba(255, 255, 255, .78); }
-.dif__number { color: rgba(255, 255, 255, .52); font-variant-numeric: tabular-nums; }
+.dif__number { z-index: 1; color: rgba(255, 255, 255, .52); font-variant-numeric: tabular-nums; }
 .dif__icon {
   width: 48px;
   height: 48px;
@@ -1031,6 +1031,21 @@ html:not(.no-js) [data-hero-role="support-3"] {
 .field.is-flash select {
   box-shadow: 0 0 0 3px rgba(255, 91, 36, .28);
   border-color: var(--v2-orange);
+}
+.location-input {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 8px;
+}
+.location-input > * { min-width: 0; }
+.location-input select { padding-right: 32px; background-position: right 11px center; }
+.location-input input:disabled {
+  background: #f0f2ec;
+  color: #8b938d;
+  cursor: not-allowed;
+}
+@media (max-width: 380px) {
+  .location-input { grid-template-columns: 82px minmax(0, 1fr); gap: 6px; }
 }
 
 .form-chips {

@@ -60,6 +60,11 @@ const { chromium } = require('playwright-core');
           assert((await link.boundingBox()).height >= 44, 'alvo de toque do WhatsApp');
         }
         assert.equal(await page.locator('.diferenciais .dif').count(), 4);
+        const differenceNumber = page.locator('.dif__number').first();
+        assert.equal(await differenceNumber.evaluate(el => getComputedStyle(el).position), 'absolute', 'numeração dos diferenciais posicionada no cartão');
+        const differenceNumberBox = await differenceNumber.boundingBox();
+        const differenceCardBox = await page.locator('.diferenciais .dif').first().boundingBox();
+        assert(differenceNumberBox.x >= differenceCardBox.x && differenceNumberBox.x + differenceNumberBox.width <= differenceCardBox.x + differenceCardBox.width, 'numeração dos diferenciais dentro do cartão');
         assert.equal(await page.locator('.compromisso .step').count(), 4);
         await page.locator('.servicos__index a[href="#servico-06"]').click();
         assert.equal(new URL(page.url()).hash, '#servico-06');

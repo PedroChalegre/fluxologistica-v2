@@ -42,6 +42,7 @@ fluxo/
 ├─ css/styles.css              # design system completo (tokens, componentes, responsivo)
 ├─ css/v2.css                  # camada visual Antigravity, movimento e responsivo
 ├─ js/main.js                  # header, menu mobile, revelação, scrollspy, formulário → WhatsApp
+├─ js/municipios.js            # base local IBGE com 27 UFs e 5.571 municípios
 ├─ js/v2.js                    # filtros, lightbox, etapas e movimento V2
 ├─ tests/                      # verificações opcionais em Chromium
 ├─ fluxo-previa.html          # prévia autocontida (arquivo único, gerado)
@@ -98,6 +99,9 @@ O envio **não simula** um servidor. O fluxo é:
 
 1. Validação client-side dos campos obrigatórios: nome (com sobrenome), telefone (DDD + número,
    com máscara `(81) 98348-3187`), e-mail (regex), tipo de carga (select), origem e destino.
+   Origem e destino usam um seletor de UF e um campo de cidade; as sugestões vêm da base local
+   do IBGE em `js/municipios.js`, sem consultas externas em tempo de execução. A cidade fica
+   bloqueada até a escolha do estado, é limpa quando a UF muda e só aceita um município da UF.
 2. Feedback visual por campo: borda vermelha + mensagem específica; borda verde quando válido.
 3. Se houver erro, a página foca e rola até o primeiro campo inválido e informa no bloco de status
    (`role="status"`, `aria-live="polite"`).
@@ -136,6 +140,8 @@ e no rodapé. Nada foi redesenhado, reposicionado ou reescalado: só a cor das l
   automática no `mailto:`.
 - Cartão de eixos do hero e botão de pausa do vídeo removidos.
 - Conteúdo do hero centralizado no mobile, incluindo título, texto, botões e linha de cobertura.
+- Numeração dos Diferenciais mantida dentro dos cartões no mobile.
+- Formulário com seleção de UF e sugestão/validação de cidades brasileiras pela base local do IBGE.
 - Prévia da mensagem removida do formulário; o texto do WhatsApp é gerado apenas no envio.
 - Imagem de Open Graph atualizada com uma captura da hero V2 atual.
 - Hover de “Falar com um especialista” corrigido: fundo branco e texto escuro agora usam
@@ -212,8 +218,8 @@ CHROMIUM_PATH=/caminho/para/chromium node tests/test_navegacao.js
 ```
 
 O teste cobre larguras de celulares e tablets, inclusive paisagem, navegação do menu,
-validação real do formulário, indicador de campos válidos, ausência da prévia pública
-e preparação da URL do WhatsApp. O teste de Quem somos confere a introdução e
+validação real do formulário, seleção de UF, filtragem e troca das cidades, indicador de campos
+válidos, ausência da prévia pública e preparação da URL do WhatsApp. O teste de Quem somos confere a introdução e
 a imagem em resoluções comuns de desktop, garantindo que a ficha institucional permaneça
 abaixo, sem comprimir o conteúdo. O teste de seções verifica a grade 3×2 dos serviços,
 o breakpoint do contato, legibilidade, hover do CTA do hero, ausência de rolagem horizontal,

@@ -252,6 +252,51 @@
       });
     }
 
+    var municipios = window.FLUXO_MUNICIPIOS || {};
+
+    function normalizeText(value) {
+      return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+    }
+
+    function ufInput(name) { return form.querySelector('#f-uf-' + name); }
+    function cityInput(name) { return form.querySelector('[name="' + name + '"]'); }
+    function cityList(name) { return form.querySelector('#f-cidades-' + name); }
+
+    function updateCityList(name) {
+      var list = cityList(name);
+      var uf = ufInput(name);
+      if (!list || !uf) return;
+      list.innerHTML = '';
+      (municipios[uf.value] || []).forEach(function (city) {
+        var option = document.createElement('option');
+        option.value = city;
+        list.appendChild(option);
+      });
+    }
+
+    function locationValue(name) {
+      var city = cityInput(name);
+      var uf = ufInput(name);
+      var cityName = city ? city.value.trim() : '';
+      var state = uf ? uf.value : '';
+      return cityName && state ? cityName + ' / ' + state : cityName;
+    }
+
+    ['origem', 'destino'].forEach(function (name) {
+      var uf = ufInput(name);
+      var city = cityInput(name);
+      if (!uf || !city) return;
+      city.disabled = true;
+      uf.addEventListener('change', function () {
+        city.value = '';
+        updateCityList(name);
+        city.disabled = !uf.value;
+        city.placeholder = uf.value ? 'Digite ou selecione a cidade' : 'Selecione a UF';
+        if (fieldWrapper(city).classList.contains('is-invalid')) validateField(name);
+      });
+      updateCityList(name);
+    });
+
     var rules = {
       nome: function (v) {
         if (!v.trim()) return 'Informe o seu nome completo.';
@@ -275,13 +320,23 @@
         return '';
       },
       origem: function (v) {
-        if (!v.trim()) return 'Informe a origem da carga.';
-        if (v.trim().length < 2) return 'Informe a cidade e o estado de origem.';
+        var uf = ufInput('origem');
+        if (!uf || !uf.value) return 'Selecione o estado de origem.';
+        if (!v.trim()) return 'Informe a cidade de origem.';
+        var cities = municipios[uf.value];
+        if (cities && !cities.some(function (city) { return normalizeText(city) === normalizeText(v); })) {
+          return 'Selecione uma cidade válida de ' + uf.value + '.';
+        }
         return '';
       },
       destino: function (v) {
-        if (!v.trim()) return 'Informe o destino da carga.';
-        if (v.trim().length < 2) return 'Informe a cidade e o estado de destino.';
+        var uf = ufInput('destino');
+        if (!uf || !uf.value) return 'Selecione o estado de destino.';
+        if (!v.trim()) return 'Informe a cidade de destino.';
+        var cities = municipios[uf.value];
+        if (cities && !cities.some(function (city) { return normalizeText(city) === normalizeText(v); })) {
+          return 'Selecione uma cidade válida de ' + uf.value + '.';
+        }
         return '';
       }
     };
@@ -293,14 +348,20 @@
       if (!input) return;
       var wrap = fieldWrapper(input);
       var error = wrap ? wrap.querySelector('.field__error') : null;
+      var uf = name === 'origem' || name === 'destino' ? ufInput(name) : null;
       if (message) {
         wrap.classList.add('is-invalid');
         wrap.classList.remove('is-valid');
         input.setAttribute('aria-invalid', 'true');
+        if (uf) {
+          if (uf.value) uf.removeAttribute('aria-invalid');
+          else uf.setAttribute('aria-invalid', 'true');
+        }
         if (error) error.textContent = message;
       } else {
         wrap.classList.remove('is-invalid');
         input.removeAttribute('aria-invalid');
+        if (uf) uf.removeAttribute('aria-invalid');
         if (error) error.textContent = '';
       }
     }
@@ -371,7 +432,8 @@
       nomes.forEach(function (name) {
         var ok = validateField(name);
         if (!ok && !primeiroInvalido) {
-          primeiroInvalido = form.querySelector('[name="' + name + '"]');
+          var uf = name === 'origem' || name === 'destino' ? ufInput(name) : null;
+          primeiroInvalido = uf && !uf.value ? uf : form.querySelector('[name="' + name + '"]');
         }
       });
 
@@ -391,8 +453,8 @@
         telefone: (fd.get('telefone') || '').toString().trim(),
         email: (fd.get('email') || '').toString().trim(),
         tipoCarga: (fd.get('tipoCarga') || '').toString().trim(),
-        origem: (fd.get('origem') || '').toString().trim(),
-        destino: (fd.get('destino') || '').toString().trim(),
+        origem: locationValue('origem'),
+        destino: locationValue('destino'),
         mensagem: (fd.get('mensagem') || '').toString().trim()
       };
 

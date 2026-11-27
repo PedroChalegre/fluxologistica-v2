@@ -39,7 +39,7 @@
 <link rel="preload" href="assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css?v=18">
-<link rel="stylesheet" href="css/v2.css?v=7">
+<link rel="stylesheet" href="css/v2.css?v=9">
 
 <link rel="preload" as="image" href="assets/img/hero-truck-1920.webp" media="(min-width:641px)" imagesrcset="assets/img/hero-truck-768.webp 768w, assets/img/hero-truck-960.webp 960w, assets/img/hero-truck-1280.webp 1280w, assets/img/hero-truck-1440.webp 1440w, assets/img/hero-truck-1920.webp 1920w, assets/img/hero-truck-2752.webp 2752w" imagesizes="100vw" type="image/webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/hero-truck-mobile-960.webp" media="(max-width:640px)" imagesrcset="assets/img/hero-truck-mobile-480.webp 480w, assets/img/hero-truck-mobile-640.webp 640w, assets/img/hero-truck-mobile-760.webp 760w, assets/img/hero-truck-mobile-960.webp 960w" imagesizes="100vw" type="image/webp" fetchpriority="high">
@@ -860,13 +860,79 @@
 
           <div class="field">
             <label for="f-origem">Origem <span aria-hidden="true">*</span></label>
-            <input type="text" id="f-origem" name="origem" required placeholder="Cidade / UF">
+            <div class="location-input">
+              <select id="f-uf-origem" name="ufOrigem" aria-label="Estado de origem" autocomplete="address-level1" required>
+                <option value="" selected disabled>UF</option>
+                <option value="AC">AC</option>
+                <option value="AL">AL</option>
+                <option value="AP">AP</option>
+                <option value="AM">AM</option>
+                <option value="BA">BA</option>
+                <option value="CE">CE</option>
+                <option value="DF">DF</option>
+                <option value="ES">ES</option>
+                <option value="GO">GO</option>
+                <option value="MA">MA</option>
+                <option value="MT">MT</option>
+                <option value="MS">MS</option>
+                <option value="MG">MG</option>
+                <option value="PA">PA</option>
+                <option value="PB">PB</option>
+                <option value="PR">PR</option>
+                <option value="PE">PE</option>
+                <option value="PI">PI</option>
+                <option value="RJ">RJ</option>
+                <option value="RN">RN</option>
+                <option value="RS">RS</option>
+                <option value="RO">RO</option>
+                <option value="RR">RR</option>
+                <option value="SC">SC</option>
+                <option value="SP">SP</option>
+                <option value="SE">SE</option>
+                <option value="TO">TO</option>
+              </select>
+              <input type="text" id="f-origem" name="origem" list="f-cidades-origem" autocomplete="address-level2" required placeholder="Selecione a UF" disabled>
+            </div>
+            <datalist id="f-cidades-origem"></datalist>
             <p class="field__error" data-error-for="f-origem"></p>
           </div>
 
           <div class="field">
             <label for="f-destino">Destino <span aria-hidden="true">*</span></label>
-            <input type="text" id="f-destino" name="destino" required placeholder="Cidade / UF">
+            <div class="location-input">
+              <select id="f-uf-destino" name="ufDestino" aria-label="Estado de destino" autocomplete="address-level1" required>
+                <option value="" selected disabled>UF</option>
+                <option value="AC">AC</option>
+                <option value="AL">AL</option>
+                <option value="AP">AP</option>
+                <option value="AM">AM</option>
+                <option value="BA">BA</option>
+                <option value="CE">CE</option>
+                <option value="DF">DF</option>
+                <option value="ES">ES</option>
+                <option value="GO">GO</option>
+                <option value="MA">MA</option>
+                <option value="MT">MT</option>
+                <option value="MS">MS</option>
+                <option value="MG">MG</option>
+                <option value="PA">PA</option>
+                <option value="PB">PB</option>
+                <option value="PR">PR</option>
+                <option value="PE">PE</option>
+                <option value="PI">PI</option>
+                <option value="RJ">RJ</option>
+                <option value="RN">RN</option>
+                <option value="RS">RS</option>
+                <option value="RO">RO</option>
+                <option value="RR">RR</option>
+                <option value="SC">SC</option>
+                <option value="SP">SP</option>
+                <option value="SE">SE</option>
+                <option value="TO">TO</option>
+              </select>
+              <input type="text" id="f-destino" name="destino" list="f-cidades-destino" autocomplete="address-level2" required placeholder="Selecione a UF" disabled>
+            </div>
+            <datalist id="f-cidades-destino"></datalist>
             <p class="field__error" data-error-for="f-destino"></p>
           </div>
 
@@ -1009,7 +1075,8 @@
 <!-- Toast viewport (feedback estilo Sonner) -->
 <div class="toast-viewport" aria-live="polite" aria-atomic="true" data-toast-viewport></div>
 
-<script src="js/main.js?v=8" defer></script>
+<script src="js/municipios.js?v=1" defer></script>
+<script src="js/main.js?v=9" defer></script>
 <script src="js/v2.js?v=5" defer></script>
 </body>
 </html>
