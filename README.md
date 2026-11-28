@@ -63,7 +63,7 @@ fluxo/
       ├─ frota-carregamento-*.webp/jpg  # 5b · Frota — carga e descarga na doca
       ├─ frota-armazem-*.webp/jpg       # 5c · Frota — armazenagem
       ├─ contato-recife-*.webp/jpg      # 6 · Contato — cena profissional no Recife
-      ├─ og-fluxo-hero.jpg              # captura do hero para compartilhamento (1200×630)
+      ├─ og-fluxo-hero.jpg              # captura da hero em vídeo para compartilhamento (1200×630)
       ├─ og-fluxo.jpg                   # endereço anterior, atualizado com a mesma imagem
       └─ favicon-48.png, icon-192.png, apple-touch-icon.png
 ```
@@ -146,6 +146,7 @@ e no rodapé. Nada foi redesenhado, reposicionado ou reescalado: só a cor das l
 - Imagem de Open Graph atualizada com uma captura da hero V2 atual.
 - Hover de “Falar com um especialista” corrigido: fundo branco e texto escuro agora usam
   a mesma camada, sem perda de contraste.
+- Texto “Falar no WhatsApp” do botão flutuante corrigido no hover, sem corte pela largura do ícone.
 - Revelação da Frota corrigida: contêineres observados sem depender da área visível do
   `clip-path`, com fallback de rolagem para evitar imagens permanentemente ocultas.
 

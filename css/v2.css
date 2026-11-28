@@ -1121,7 +1121,7 @@ html:not(.no-js) [data-hero-role="support-3"] {
   transition: transform 180ms var(--v2-ease-out), box-shadow 200ms var(--v2-ease-out), opacity 180ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .wa-float:hover { transform: scale(1.06); max-width: 64px; padding: 0 15px; background: var(--v2-lime); }
+  .wa-float:hover { transform: scale(1.06); background: var(--v2-lime); }
 }
 .wa-float:active { transform: scale(.94); }
 .to-top {

@@ -47,6 +47,19 @@ const { chromium } = require('playwright-core');
           const button = page.locator('.btn').first();
           await button.hover();
           assert.equal(await button.evaluate(el => getComputedStyle(el).transform), 'none', 'hover sem transformação com movimento reduzido');
+
+          const whatsappButton = page.locator('.wa-float');
+          await whatsappButton.hover();
+          await page.waitForFunction(() => {
+            const label = document.querySelector('.wa-float__label');
+            return parseFloat(getComputedStyle(label).opacity) > 0.99;
+          }, null, { timeout: 2000 });
+          const whatsappBox = await whatsappButton.boundingBox();
+          const whatsappLabelBox = await page.locator('.wa-float__label').boundingBox();
+          assert(whatsappBox.width > 100, 'botão do WhatsApp expande no hover');
+          assert(whatsappLabelBox.x >= whatsappBox.x &&
+            whatsappLabelBox.x + whatsappLabelBox.width <= whatsappBox.x + whatsappBox.width + 1,
+            'texto do WhatsApp visível dentro do botão');
         }
         const specialistButton = page.locator('.hero__actions .btn--ghost');
         await specialistButton.hover();

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fluxologistica.com.br/sitemap.xml
+Sitemap: https://fluxologistica.com/sitemap.xml

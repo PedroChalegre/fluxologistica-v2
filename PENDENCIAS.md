@@ -21,7 +21,7 @@ site fique 100% completo.
 - [ ] O formulário deve continuar indo para o WhatsApp ou a empresa quer também receber por e-mail (ex.: Formspree/backend próprio)?
 
 ## 3. Domínio, hospedagem e SEO
-- [ ] Confirmar o domínio definitivo. O site foi construído assumindo `https://fluxologistica.com.br/` em canonical, Open Graph, `sitemap.xml`, `robots.txt` e JSON-LD. Se for outro (ex.: `.com`, subdomínio Netlify), é preciso atualizar esses pontos.
+- [x] Domínio definitivo confirmado pela Fluxo: `https://fluxologistica.com/`. Canonical, Open Graph, `sitemap.xml`, `robots.txt` e JSON-LD atualizados.
 - [ ] Enviar a logo em vetor (**SVG, AI, EPS ou PDF**). O arquivo fornecido é PNG 1280×731 e foi usado exatamente como está; o vetor garante nitidez máxima em telas 4K.
 - [ ] Existe versão da logo para fundo escuro? Hoje o cabeçalho e o rodapé usam o arquivo original com filtro CSS de branqueamento (preserva forma e proporções), o que é a alternativa visualmente correta sem alterar a arte.
 - [x] Domínio de e-mail definido: o `mailto:` usa `fluxolog.rec@gmail.com`.
