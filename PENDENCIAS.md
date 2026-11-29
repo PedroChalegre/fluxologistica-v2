@@ -14,7 +14,7 @@ site fique 100% completo.
 - [ ] Quantidade de colaboradores, veículos ou área de armazenagem — só serão publicados se a empresa quiser e confirmar.
 
 ## 2. Contatos e canais
-- [ ] Confirmar se `+55 81 8348-3187` é WhatsApp e/ou telefone fixo (o número tem 8 dígitos após o DDD; hoje aparece como WhatsApp, com link `wa.me/558183483187`).
+- [x] WhatsApp e telefone confirmados pela Fluxo: `+55 81 98348-3187` (`wa.me/5581983483187`).
 - [ ] Existe outro telefone comercial, ramal ou horário de atendimento? (hoje nenhum horário é informado).
 - [x] Endereço de orçamentos definido pela Fluxo: `fluxolog.rec@gmail.com`. Os links `mailto:` já abrem com assunto e mensagem automática.
 - [ ] Há Instagram, LinkedIn ou outro perfil oficial para incluir no rodapé e no JSON-LD?

@@ -41,7 +41,7 @@ class WhatsAppLinksTest(unittest.TestCase):
                 link = matches[0]
                 url = urlsplit(link["href"])
                 self.assertEqual((url.scheme, url.netloc, url.path),
-                                 ("https", "wa.me", "/558183483187"))
+                                 ("https", "wa.me", "/5581983483187"))
                 text = parse_qs(url.query, encoding="utf-8", errors="strict")["text"][0]
                 self.assertIn(name, text.lower())
                 self.assertIn("👋", text)
@@ -59,7 +59,7 @@ class WhatsAppLinksTest(unittest.TestCase):
             with self.subTest(link=link["href"]):
                 parsed = urlsplit(link["href"])
                 self.assertEqual(parsed.scheme, "https")
-                self.assertEqual(parsed.path, "/558183483187")
+                self.assertEqual(parsed.path, "/5581983483187")
                 text = parse_qs(parsed.query, encoding="utf-8", errors="strict").get("text", [])
                 self.assertEqual(len(text), 1)
                 self.assertIn("👋", text[0])

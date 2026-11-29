@@ -63,7 +63,7 @@ const { chromium } = require('playwright-core');
       assert(await page.locator('[data-form-readiness]').evaluate(el => el.classList.contains('is-ready')), 'campos válidos completam o indicador');
       await page.locator('#btn-enviar').click();
       const url = await page.evaluate(() => window.testWhatsAppUrl);
-      assert(url && url.startsWith('https://wa.me/558183483187?text='));
+      assert(url && url.startsWith('https://wa.me/5581983483187?text='));
       const message = decodeURIComponent(url).split('?text=')[1];
       assert(message.includes('Ana Silva'));
       assert(message.includes('Carga geral'));

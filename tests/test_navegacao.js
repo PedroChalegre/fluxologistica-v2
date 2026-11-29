@@ -49,7 +49,7 @@ const site = process.env.SITE_URL || 'http://localhost:4173';
       await page.locator('#f-tipoCarga').selectOption({ label: 'Carga geral' });
       await button.click();
       const url = await page.evaluate(() => window.testWhatsAppUrl);
-      assert(url && url.startsWith('https://wa.me/558183483187?text='));
+      assert(url && url.startsWith('https://wa.me/5581983483187?text='));
       assert(decodeURIComponent(url).includes('Ana Silva'));
       assert.equal(await page.locator('#form-status a').getAttribute('href'), url, 'alternativa se o popup for bloqueado');
       await page.evaluate(() => window.scrollTo(0, 0));
@@ -62,7 +62,7 @@ const site = process.env.SITE_URL || 'http://localhost:4173';
     await noJs.goto(site);
     assert.equal(await noJs.locator('#form-orcamento').isVisible(), false);
     assert(await noJs.locator('.contato__noscript a').isVisible());
-    assert((await noJs.locator('.contato__noscript a').getAttribute('href')).startsWith('https://wa.me/558183483187?text='));
+    assert((await noJs.locator('.contato__noscript a').getAttribute('href')).startsWith('https://wa.me/5581983483187?text='));
     await noJs.close();
     console.log('OK alternativa sem JavaScript');
   } finally { await browser.close(); }

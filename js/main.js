@@ -458,7 +458,7 @@
         mensagem: (fd.get('mensagem') || '').toString().trim()
       };
 
-      var numero = form.getAttribute('data-wa') || '558183483187';
+      var numero = form.getAttribute('data-wa') || '5581983483187';
       var texto = buildMessage(data);
       var url = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto);
 

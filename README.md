@@ -107,16 +107,16 @@ O envio **não simula** um servidor. O fluxo é:
    (`role="status"`, `aria-live="polite"`).
 4. Com tudo válido, é montada uma mensagem organizada (nome, empresa, telefone, e-mail, tipo de
    carga, origem, destino, informações adicionais) e codificada com `encodeURIComponent`
-   (acentos e espaços corretos). O link `https://wa.me/558183483187?text=…` é aberto em nova aba.
+   (acentos e espaços corretos). O link `https://wa.me/5581983483187?text=…` é aberto em nova aba.
 5. Um link de contingência aparece no status, para o caso de o navegador bloquear pop-ups.
 
-O formulário usa o número no atributo `data-wa` (`558183483187`). Os links diretos dos serviços
+O formulário usa o número no atributo `data-wa` (`5581983483187`). Os links diretos dos serviços
 e de contato ficam no `index.html` e também precisam ser atualizados caso o número mude.
 Cada serviço abre o link oficial `wa.me` com uma mensagem própria, já codificada em UTF-8.
 O formulário e os links abrem uma conversa para revisão e envio pelo usuário: não enviam mensagens
 automaticamente e não utilizam a API WhatsApp Business Platform, que exige uma integração de servidor.
 
-**Contatos implementados:** WhatsApp `+55 81 8348-3187` (`https://wa.me/558183483187`),
+**Contatos implementados:** WhatsApp `+55 81 98348-3187` (`https://wa.me/5581983483187`),
 e-mail `fluxolog.rec@gmail.com` (`mailto:` com assunto e mensagem de orçamento pré-preenchidos),
 localização `Recife, Pernambuco, Brasil`.
 
